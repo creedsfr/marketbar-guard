@@ -131,3 +131,38 @@ class ValidationTests(unittest.TestCase):
                 self.assertEqual(main([str(path), "--require-availability"]), 1)
             with redirect_stderr(io.StringIO()):
                 self.assertEqual(main([str(path), "--interval-seconds", "0"]), 2)
+
+    def test_duplicate_expected_grid_utc_equivalence(self):
+        with self.assertRaisesRegex(ValueError, "duplicate expected-grid"):
+            validate([row()], expected=[("X", "2026-01-02T14:31:00Z"),
+                ("X", "2026-01-02T09:31:00-05:00")])
+
+    def test_blank_expected_symbol(self):
+        for symbol in ("", " ", None):
+            with self.subTest(symbol=symbol), self.assertRaisesRegex(ValueError, "symbol"):
+                validate([row()], expected=[(symbol, "2026-01-02T14:31:00Z")])
+
+    def test_csv_wrong_field_count(self):
+        header = "symbol,timestamp,open,high,low,close,volume\n"
+        for data in ("X,2026-01-02T14:31:00Z,10,12,9,11\n",
+                     "X,2026-01-02T14:31:00Z,10,12,9,11,100,extra\n"):
+            with self.assertRaises(ValueError):
+                list(read_csv(io.StringIO(header + data)))
+
+    def test_malformed_grid_csv_exit_two(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "bars.csv"
+            path.write_text("symbol,timestamp,open,high,low,close,volume\nX,2026-01-02T14:31:00Z,10,12,9,11,100\n")
+            grid = Path(d) / "grid.csv"
+            for data in ("symbol\n", "symbol,timestamp,timestamp\n", "symbol,timestamp\nX\n",
+                         "symbol,timestamp\nX,2026-01-02T14:31:00Z,extra\n", 'symbol,timestamp\nX,"bad'):
+                grid.write_text(data)
+                with self.subTest(grid=data), redirect_stderr(io.StringIO()), redirect_stdout(io.StringIO()):
+                    self.assertEqual(main([str(path), "--expected-grid", str(grid)]), 2)
+
+    def test_malformed_bars_csv_exit_two(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "bars.csv"
+            path.write_text('symbol,timestamp,open,high,low,close,volume\nX,"bad')
+            with redirect_stderr(io.StringIO()), redirect_stdout(io.StringIO()):
+                self.assertEqual(main([str(path)]), 2)
