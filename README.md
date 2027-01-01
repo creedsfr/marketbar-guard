@@ -8,7 +8,7 @@
 ![License MIT](https://img.shields.io/badge/License-MIT-169873)
 ![Dependencies zero](https://img.shields.io/badge/runtime_dependencies-0-1F2937)
 
-[Live playground](https://marketbar-guard-playground.youngpanel.chatgpt.site) · [Quick start](#quick-start) · [Integration examples](examples/INTEGRATIONS.md) · [Checks](#checks-and-options) · [Python API](#python-api) · [Contribute](CONTRIBUTING.md)
+[Live playground](https://marketbar-guard-playground.youngpanel.chatgpt.site) · [Quick start](#quick-start) · [Integration examples](examples/INTEGRATIONS.md) · [Real-data audit](examples/BTCUSD_Data_Quality_Audit.ipynb) · [GitHub Action](https://github.com/creedsfr/marketbar-guard-action) · [Checks](#checks-and-options) · [Python API](#python-api) · [Contribute](CONTRIBUTING.md)
 
 Catch malformed market bars, duplicate observations and obvious point-in-time mistakes **before** they enter a research dataset.
 
@@ -34,6 +34,10 @@ This gate is deliberately provider-neutral. It does not require a subscription, 
 **[Try the interactive playground](https://marketbar-guard-playground.youngpanel.chatgpt.site)** — no installation or account required. It demonstrates a browser-local subset of the checks; use the Python validator for authoritative exact-decimal and coverage checks.
 
 **[Five integration examples](examples/INTEGRATIONS.md):** CCXT, pandas, yfinance, exchange_calendars and Backtrader. These are optional, community-oriented examples tested with synthetic inputs, not official provider integrations.
+
+**[Reproducible BTC/USD audit](examples/BTCUSD_Data_Quality_Audit.ipynb):** 1,440 real one-minute observations (CC BY 4.0, source credited in the notebook) passed structural checks; 108 flat zero-volume rows still require provider provenance. A controlled corruption of the same sample produced four findings. [Measured results](examples/audit_results.json).
+
+**[GitHub Action](https://github.com/creedsfr/marketbar-guard-action):** run the validator automatically in CI and retain JSON diagnostics.
 
 Requires Python 3.10+. Install the published package from [PyPI](https://pypi.org/project/marketbar-guard/):
 
@@ -133,7 +137,7 @@ A report includes row-level findings and parsed bars; only consume `report.bars`
 - No exchange calendar generation, adjustments, splits/dividends, point-in-time symbol database or provider reconciliation.
 - Stable IDs and availability times must come from trusted sources; no look-ahead guarantee without verifying those inputs.
 - One in-memory report; not a streaming or large-scale warehouse validator.
-- No live market data, financial recommendations, claimed performance, or third-party datasets.
+- No live market data, financial recommendations, or claimed performance. The optional notebook includes a fixed, attributed real-data excerpt.
 
 ## Development
 
@@ -142,8 +146,8 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for proposed improvements. All sample data is synthetic.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for proposed improvements. The CSV demo fixtures are synthetic. The real-data audit notebook contains a separately licensed CC BY 4.0 excerpt; see its attribution.
 
 ## License
 
-MIT. Not affiliated with any exchange, broker or data provider.
+Code: MIT. Embedded data in the audit notebook: CC BY 4.0. Not affiliated with any exchange, broker or data provider.
