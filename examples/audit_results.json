@@ -1,0 +1,27 @@
+{
+  "source": "https://github.com/ff137/bitstamp-btcusd-minute-data/blob/main/data/updates/btcusd_bitstamp_1min_latest.csv",
+  "source_blob": "781a4606646c76e0f5a065a90209a5014c82251a",
+  "source_excerpt_sha256": "1aa15130a3181a06928350288d741d9e9e7dcb4e33562b3fc7d073f2c580e776",
+  "first_close": "2025-01-07T00:02:00+00:00",
+  "last_close": "2025-01-08T00:01:00+00:00",
+  "original": {
+    "rows": 1440,
+    "valid_rows": 1440,
+    "ok": true,
+    "issue_count": 0,
+    "codes": {}
+  },
+  "synthetic_corruption": {
+    "rows": 1440,
+    "valid_rows": 1438,
+    "ok": false,
+    "issue_count": 4,
+    "codes": {
+      "duplicate_bar": 1,
+      "negative_volume": 1,
+      "missing_bar": 2
+    }
+  },
+  "zero_volume_rows": 108,
+  "flat_zero_volume_rows": 108
+}
