@@ -8,7 +8,7 @@
 ![License MIT](https://img.shields.io/badge/License-MIT-169873)
 ![Dependencies zero](https://img.shields.io/badge/runtime_dependencies-0-1F2937)
 
-[Quick start](#quick-start) · [Checks](#checks-and-options) · [Python API](#python-api) · [Contribute](CONTRIBUTING.md)
+[Live playground](https://marketbar-guard-playground.youngpanel.chatgpt.site) · [Quick start](#quick-start) · [Integration examples](examples/INTEGRATIONS.md) · [Checks](#checks-and-options) · [Python API](#python-api) · [Contribute](CONTRIBUTING.md)
 
 Catch malformed market bars, duplicate observations and obvious point-in-time mistakes **before** they enter a research dataset.
 
@@ -30,6 +30,10 @@ flowchart LR
 This gate is deliberately provider-neutral. It does not require a subscription, trading data vendor, or API key.
 
 ## Quick start
+
+**[Try the interactive playground](https://marketbar-guard-playground.youngpanel.chatgpt.site)** — no installation or account required. It demonstrates a browser-local subset of the checks; use the Python validator for authoritative exact-decimal and coverage checks.
+
+**[Five integration examples](examples/INTEGRATIONS.md):** CCXT, pandas, yfinance, exchange_calendars and Backtrader. These are optional, community-oriented examples tested with synthetic inputs, not official provider integrations.
 
 Requires Python 3.10+. Install the published package from [PyPI](https://pypi.org/project/marketbar-guard/):
 
