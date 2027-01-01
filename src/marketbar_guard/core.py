@@ -160,7 +160,14 @@ def validate(rows: Iterable[Mapping[str, object]], *,
             bars.append(Bar(symbol, t, o, h, l, c, v, available, ident))
             valid_keys.add((symbol, t))
     if expected is not None:
-        grid = {(str(s).strip(), utc(t)) for s, t in expected}
+        grid: set[tuple[str, datetime]] = set()
+        for symbol_value, timestamp_value in expected:
+            if symbol_value is None or not str(symbol_value).strip():
+                raise ValueError("expected-grid symbol must not be blank")
+            key = (str(symbol_value).strip(), utc(timestamp_value))
+            if key in grid:
+                raise ValueError(f"duplicate expected-grid observation: {key[0]} {key[1].isoformat()}")
+            grid.add(key)
         for s, t in sorted(grid - valid_keys):
             issues.append(Issue("missing_bar", "expected valid observation is absent",
                                 symbol=s, timestamp=t.isoformat()))
@@ -173,7 +180,7 @@ def validate(rows: Iterable[Mapping[str, object]], *,
 
 
 def read_csv(file: TextIO) -> Iterable[Mapping[str, object]]:
-    reader = csv.DictReader(file)
+    reader = csv.DictReader(file, strict=True)
     if reader.fieldnames is None:
         raise ValueError("missing CSV header")
     if len(reader.fieldnames) != len(set(reader.fieldnames)):
@@ -184,6 +191,8 @@ def read_csv(file: TextIO) -> Iterable[Mapping[str, object]]:
     for row in reader:
         if None in row:
             raise ValueError(f"CSV line {reader.line_num} contains extra fields")
+        if any(value is None for value in row.values()):
+            raise ValueError(f"CSV line {reader.line_num} contains missing fields")
         yield row
 
 
