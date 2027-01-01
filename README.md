@@ -33,6 +33,8 @@ This gate is deliberately provider-neutral. It does not require a subscription, 
 Requires Python 3.10+.
 
 ```sh
+git clone https://github.com/creedsfr/marketbar-guard.git
+cd marketbar-guard
 python -m pip install .
 marketbar-guard examples/bars.csv --require-availability --expected-grid examples/expected.csv
 ```
@@ -54,6 +56,16 @@ Run the intentionally broken example to see diagnostics:
 ```sh
 marketbar-guard examples/bad_bars.csv --require-instrument-id
 ```
+
+The broken fixture fails with four findings: inconsistent OHLC values, negative volume, a timezone-equivalent duplicate, and conflicting instrument identity. This makes it easy to reproduce the validation without external data.
+
+### Use it in an ingestion pipeline
+
+```sh
+marketbar-guard input.csv --require-availability --expected-grid expected.csv > report.json
+```
+
+Stop ingestion on a nonzero exit code. The report identifies which observations failed and why. Use your own trusted expected grid; malformed CSV, blank grid symbols, and duplicate grid observations are rejected rather than silently repaired.
 
 Exit codes: **0** = clean, **1** = findings, **2** = invalid input/configuration. This makes it usable as a build or data-ingestion gate.
 
