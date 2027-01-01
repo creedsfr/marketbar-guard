@@ -3,6 +3,7 @@
 **Trust the bars before trusting the backtest.**
 
 [![CI](https://github.com/creedsfr/marketbar-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/creedsfr/marketbar-guard/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/marketbar-guard)](https://pypi.org/project/marketbar-guard/)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB)
 ![License MIT](https://img.shields.io/badge/License-MIT-169873)
 ![Dependencies zero](https://img.shields.io/badge/runtime_dependencies-0-1F2937)
@@ -30,12 +31,21 @@ This gate is deliberately provider-neutral. It does not require a subscription, 
 
 ## Quick start
 
-Requires Python 3.10+.
+Requires Python 3.10+. Install the published package from [PyPI](https://pypi.org/project/marketbar-guard/):
 
 ```sh
-git clone https://github.com/creedsfr/marketbar-guard.git
+python -m pip install marketbar-guard
+marketbar-guard --help
+```
+
+### Try the synthetic demo
+
+Clone the repository for the example CSV files. Use the exact published release tag for a reproducible demonstration.
+
+```sh
+git clone --branch v0.1.1 https://github.com/creedsfr/marketbar-guard.git
 cd marketbar-guard
-python -m pip install .
+python -m pip install marketbar-guard==0.1.1
 marketbar-guard examples/bars.csv --require-availability --expected-grid examples/expected.csv
 ```
 
